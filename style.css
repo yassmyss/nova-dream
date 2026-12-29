@@ -46,3 +46,9 @@ section{min-width:0}
 #survival{color:#a6f8db;font:15px/1.6 monospace;white-space:pre-wrap}
 #reset{flex-wrap:wrap}
 button:disabled{opacity:.55;cursor:default}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+header nav a{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;text-decoration:none}
+header nav a:hover,header nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px;color:#a6f8db}
+header nav .home,header nav .home:hover{background:#a6f8db;color:#09231f;padding:0 16px;border-radius:8px;font-size:15px;font-weight:650;text-decoration:none}
+header nav a:focus-visible{outline:2px solid #ffd99b;outline-offset:3px}
+@media(max-width:600px){header{padding:14px 0}header nav{gap:2px 12px}header nav a{font-size:13px;min-height:44px}}

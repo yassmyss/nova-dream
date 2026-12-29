@@ -5,14 +5,14 @@ const fs=require('node:fs')
 const path=require('node:path')
 const pages={I:'origen.html',II:'otro.html',III:'confianza.html',IV:'mentiras.html',V:'retorno.html',VI:'aprendiz.html',VII:'index.html'}
 const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
-test('cada enlace de retorno conduce a la etapa anunciada',()=>{
-  const errors=[]
-  for(const file of Object.values(pages)){
-    for(const [,target,stage] of read(file).matchAll(/<a href="([^"]+)"[^>]*>Volver a (?:NOVA DREAM )?([IVX]+)<\/a>/g)){
-      if(target!==pages[stage]) errors.push({file,target,stage})
-    }
+test('todas las etapas ofrecen Inicio directo y el mismo menú',()=>{
+  for(const [stage,file] of Object.entries(pages)){
+    const header=read(file).match(/<header>([\s\S]*?)<\/header>/)[1]
+    assert.match(header,/<a href="index.html" class="home"[^>]*>Inicio<\/a>/,file)
+    const links=[...header.matchAll(/<a href="([^"]+)"([^>]*)>/g)]
+    assert.deepEqual(links.map(m=>m[1]),['index.html',...Object.values(pages).slice(0,6)],stage)
+    assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[file])
   }
-  assert.deepEqual(errors,[])
 })
 test('la portada enlaza las otras seis etapas y todos los recursos se resuelven desde una subcarpeta',()=>{
   const base='https://example.org/nova-dream/'
