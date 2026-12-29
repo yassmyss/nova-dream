@@ -2,51 +2,48 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova Dream IV · El precio de mentir</title>
+<title>Nova Dream V · ¿He vuelto?</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="signals.css">
-<header><strong>✳ &nbsp; NOVA DREAM IV</strong><nav><a href="origen.html">I · Señales</a><a href="otro.html">II · Cesiones</a><a href="confianza.html">III · Confianza</a></nav></header>
+<link rel="stylesheet" href="horizon.css">
+<header><strong>✳ &nbsp; NOVA DREAM V</strong><nav><a href="origen.html">I · Señales</a><a href="otro.html">II · Cesiones</a><a href="confianza.html">III · Confianza</a><a href="mentiras.html">IV · Engaño</a></nav></header>
 <main>
 <section>
-<h1>El precio de mentir</h1>
-<p>Doce criaturas, tres refugios y un aviso que promete señalar dónde hay más comida. ¿Cuánto dura la credibilidad de quien se aprovecha de ella?</p>
-<div class="controls">
-<button id="play">Iniciar</button><button id="step">+1 ronda</button><button id="finish">Completar 12 000</button>
-<form id="reset"><label>Semilla <input id="seed" type="number" min="0" max="4294967295" value="2" required></label><button>Reiniciar</button></form>
-</div>
-<div class="line tabs">
-<button id="live" aria-pressed="true">A · Emisión aprendida</button><button id="silent" aria-pressed="false">B · Al azar</button>
-</div>
-<div class="stage">
-<div class="line"><strong id="clock"></strong><small id="trust"></small></div>
-<p id="message"></p>
-<div class="sites" id="sites"></div>
-<div class="line"><button id="compare" aria-pressed="false">Ver sin aviso</button><span id="verdict"></span></div>
-<p id="explain"></p>
-</div>
-<label for="timeline">Revisar encuentros</label>
-<input type="range" min="1" value="1" id="timeline">
-<div class="line"><button id="previous">← Anterior</button><button id="find">Buscar desvío con ventaja</button><button id="next">Siguiente →</button></div>
-<p id="status" role="status">La búsqueda recorre las rondas ya simuladas. Puedes completar el ensayo en un clic.</p>
+<h1>¿He vuelto?</h1>
+<p>Una criatura avanza sin mapa. Solo ve el símbolo que pisa y las marcas que deja. Si reconoce el paisaje, ¿cómo sabrá si ha regresado?</p>
+<form id="settings">
+<label>Semilla <input type="number" id="seed" value="17" required min="0" max="4294967295"></label>
+<label>Ruta <select id="axis"><option value="0">1</option><option value="1">2</option></select></label>
+<label>Predicciones mínimas <select id="minimum"><option value="8">8 · Prudente</option><option value="1">1 · Rápida</option></select></label>
+<button>Reiniciar</button>
+</form>
+<div class="line controls"><button id="play">Iniciar</button><button id="step">Un paso</button><button id="event">Siguiente hallazgo</button><button id="finish">Ver desenlace</button></div>
+<div class="line"><strong id="clock"></strong><small>Memoria reciente · de izquierda a derecha</small></div>
+<canvas id="path" width="1080" height="370" aria-label="Últimas lecturas del recorrido y marcas de la criatura"></canvas>
+<label for="time">Revisar el recorrido</label>
+<input id="time" type="range" min="1" value="1" max="256">
+<div class="line"><h2>Cuaderno de campo</h2><button id="reveal">Mostrar la estructura</button></div>
+<p id="truth" hidden></p>
+<div id="notes"></div>
 </section>
 <aside>
-<h2>Ensayo acumulado</h2>
-<small id="rounds"></small>
-<table><thead><tr><th>Indicador</th><th>A</th><th>B</th></tr></thead><tbody id="metrics"></tbody></table>
-<h2>Desvíos con ventaja</h2>
-<div id="bars"></div>
-<p>Porcentaje de rondas en las que un aviso falso cambia el destino, beneficia a quien lo emite y perjudica a quien lo sigue.</p>
-<h2>Encuentro seleccionado</h2>
-<table><thead><tr><th>Comida</th><th>Real</th><th>Sin aviso</th></tr></thead><tbody id="food"></tbody></table>
-<div class="line"><button id="backup">Guardar</button><button id="restore">Abrir</button><input id="file" type="file" accept=".json" hidden></div>
-<button id="save">Exportar encuentros CSV ↓</button>
+<h2>Tres caminos</h2>
+<p>Elige una vista. Las demás avanzan a la vez hasta alcanzar su propia conclusión.</p>
+<div id="worlds">
+<button id="ring">A · <span></span></button>
+<button id="copy">B · <span></span></button>
+<button id="open">C · <span></span></button>
+</div>
+<h2 id="current"></h2>
+<p id="summary" role="status"></p>
+<dl id="metrics"></dl>
+<h2>Sin dejar marcas</h2>
+<p id="passive"></p>
+<button id="save">Exportar observaciones CSV ↓</button>
 </aside>
 </main>
-<details><summary>Reglas y límites del ensayo</summary>
-<p>Los papeles rotan al azar. Quien emite conoce los tres refugios y siempre va al más rico. Puede guardar silencio o señalar uno. Si se encuentran, reparten las seis raciones por igual. Si se separan, cada criatura recoge lo que haya en su refugio.</p>
-<p>En A la experiencia con la comida obtenida modifica la elección de futuras señales. En B la elección es aleatoria. En ambos grupos se aprende a confiar en cada individuo según el acierto de sus avisos. La confianza empieza al 75 % y se actualiza después de cada aviso, incluso si se ignoró.</p>
-<p>«Sin aviso» repite solo esa decisión con el destino inicial. Una señal falsa puede ser accidental. El ensayo mide resultados observables y no permite inferir intención. Las doce criaturas permanecen en el laboratorio durante todo el ensayo.</p>
-<p>Guarda antes de cerrar o reiniciar. El JSON permite reconstruir la ejecución y el encuentro seleccionado. Cada etapa tiene su propia página de recuperación.</p>
-</details>
-<script src="signals.js"></script><script src="panel.js"></script>
+<details><summary>Cómo leer el experimento</summary>
+<p>La luz blanca identifica la lectura actual. Los rombos dorados señalan dónde se escribió una marca. La criatura compara secuencias de símbolos y, al detectar dos bloques iguales desde el inicio, deja una marca. Antes de cada paso predice qué símbolo encontrará. Si se equivoca, descarta esa hipótesis.</p>
+<p>La condición prudente exige al menos ocho predicciones y terminar un bloque completo. La rápida acepta un bloque aunque tenga un solo símbolo. Tras 256 lecturas sin confirmar un patrón, el ensayo termina sin conclusión. Cambia las opciones y pulsa Reiniciar para repetirlo.</p>
+<p>El control sin marcas observa los mismos símbolos. Una marca recuperada apoya la hipótesis de retorno bajo las reglas de este laboratorio. No demuestra que la criatura sepa que habita una simulación.</p></details>
+<script src="horizon.js"></script><script src="viewer.js"></script>
 </html>

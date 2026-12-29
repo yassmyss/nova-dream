@@ -1,56 +1,60 @@
-# NOVA DREAM IV · El precio de mentir
+# NOVA DREAM V · ¿He vuelto?
 
-La criatura 7 señala el norte y se dirige al sur. La 3, que también iba al sur, cambia de rumbo. ¿Quién se beneficia?
+Un camino circular y una sucesión de paisajes idénticos pueden producir exactamente las mismas observaciones. ¿Qué tendría que hacer una criatura para distinguirlos?
 
-## Repite el encuentro
+Este laboratorio explora una parte de una pregunta más amplia sobre los límites de lo que se puede averiguar desde dentro de un mundo. La criatura recibe dos datos por paso, un símbolo y la presencia o ausencia de una marca. No recibe el mapa, el tipo de camino ni su longitud.
 
-1. [Descarga el ZIP](https://github.com/yassmyss/nova-dream/archive/refs/heads/main.zip), extrae la carpeta completa y abre **index.html**. Funciona sin conexión.
-2. Con la semilla **2**, pulsa **Completar 12 000** y luego **Buscar desvío con ventaja**. La búsqueda vuelve al comienzo y encuentra la ronda 13 del grupo A.
-3. Pulsa **Ver sin aviso**. Con la señal, la criatura 7 obtiene seis raciones y la 3 consigue dos. Sin ella, habrían compartido tres cada una. La repetición conserva la elección inicial y no modifica las rondas posteriores.
-4. Cambia a B para comparar el mismo encuentro en el grupo de control. El deslizador permite revisar cualquier ronda ya generada. Los totales corresponden siempre al ensayo acumulado. Iniciar continúa desde la última ronda simulada.
+## El error de la semilla 17
 
-**Guardar** descarga un JSON con la versión, semilla, número de rondas, grupo y posición seleccionada. **Abrir** reconstruye el ensayo de forma determinista. Guarda antes de cerrar o reiniciar. El CSV incluye los dos grupos. Las ubicaciones 0, 1 y 2 son norte, este y sur. El valor −1 indica silencio. beforeS y beforeR son las raciones sin aviso, afterS y afterR las reales, para emisor y receptor respectivamente.
+[Descarga el ZIP](https://github.com/yassmyss/nova-dream/archive/refs/heads/main.zip), extrae la carpeta completa y abre **index.html**. Funciona sin conexión.
 
-## Diseño
+1. Deja la semilla 17, la ruta 1 y el camino A. Selecciona **1 · Rápida**, pulsa **Reiniciar** y después **Ver desenlace**. Tres símbolos iguales bastan para que la criatura proponga un período de un paso y se equivoque.
+2. Cambia a **8 · Prudente**, reinicia y pulsa **Siguiente hallazgo** varias veces. La predicción falla en la lectura 4. En la 56 reconoce dos bloques de 28 y deja una marca. En la 84 vuelve a verla.
+3. Cambia al camino B. Los símbolos son idénticos. Esta vez falta la marca. Compara los dictámenes con el control **Sin dejar marcas**.
+4. Activa **Mostrar la estructura** para contrastar la conclusión con el entorno real. En C puedes avanzar hasta las 256 lecturas. El CSV incluye los seis recorridos completos de la configuración activa, incluso si detienes la reproducción.
 
-Este experimento aislado mantiene doce individuos y cambia sus papeles al azar. No hay reproducción ni extinción. Las etapas anteriores siguen disponibles con sus propias copias y reglas.
+La luz blanca identifica el símbolo actual. Un rombo dorado encima de una casilla indica escritura o presencia de una marca. Las dos rutas son secuencias independientes para cada semilla. Cada camino deja de avanzar cuando llega a su conclusión. Las opciones se aplican al reiniciar.
 
-- En cada ronda se sortean dos individuos distintos y se reparten seis, dos y cero raciones entre tres refugios. Quien emite conoce la distribución y va siempre al más rico. Puede señalar cualquiera de los tres como el mejor o guardar silencio. Las señales son gratuitas.
-- El receptor inicializa su confianza en cada emisor al 75 %. Acierta por su cuenta el 60 % de las veces en promedio. Si hay aviso, lo sigue con la probabilidad que marca su confianza. Después conoce la distribución real, incluso si ignoró el aviso. La confianza nueva vale 0,85 veces la anterior más 0,15 si acertó el emisor.
-- **A** aprende cuatro valores individuales según la acción de señalar el lugar más rico, el intermedio, el vacío o callar. Empiezan en cero. Explora al azar el 15 % de las veces y el resto escoge el mayor valor, desempatando al azar. El valor elegido se acerca un 12 % a las raciones propias obtenidas. No recibe puntos por mentir. **B** mantiene esos valores a cero, por lo que emite al azar. En ambos grupos se aprende a quién escuchar.
-- Los grupos comparten sorteos por semilla. Un aviso falso señala un refugio que no es el más rico. Un desvío con ventaja exige además que el receptor cambie de destino, que gane comida el emisor y que pierda comida el receptor respecto al silencio en esa ronda. Este contraste local no reconstruye una historia alternativa completa.
+## Qué está programado y qué se infiere
 
-## 30 pares de ensayos
+El entorno genera cinco símbolos posibles. En A el camino se cierra tras 9 a 32 celdas. En B la misma decoración se repite sobre celdas distintas. En C se generan símbolos pseudoaleatorios sin imponer un período dentro del recorrido. Las marcas son persistentes, locales y no se copian.
 
-[Resultados por bloques de 3000 rondas](senales.csv) · 30 semillas × 12 000 rondas × 2 grupos.
+El algoritmo de exploración es deliberadamente sencillo. Avanza en una dirección. Busca el período más corto que explique toda su memoria desde el inicio y exige al menos dos bloques completos. Cuando encuentra un candidato, puede marcar la celda. Predice cada símbolo siguiente antes de observarlo. Una discrepancia descarta la propuesta. Al completar un bloque de predicciones y alcanzar el mínimo exigido, comprueba la marca.
 
-| Indicador | A · Aprendizaje | B · Azar |
-| --- | ---: | ---: |
-| Rondas | 360 000 | 360 000 |
-| Avisos | 295 765 | 270 588 |
-| Avisos falsos | 260 819 | 180 513 |
-| Desvíos con ventaja | 23 698 | 40 429 |
-| Desvíos con ventaja por ronda | 6,58 % | 11,23 % |
-| Raciones obtenidas por quienes emitían o callaban | 1 569 156 | 1 593 066 |
+El período y el momento de la prueba se calculan a partir de las observaciones. El repertorio de hipótesis, el uso de marcas y las reglas de decisión los diseñamos de antemano. Las frases del cuaderno son descripciones de esos pasos. El agente no inventa el método ni tiene acceso al código de su entorno.
 
-En A hubo más avisos falsos y menos desvíos con ventaja. En las primeras 3000 rondas de cada semilla, el grupo A acumuló 10 446 desvíos con ventaja. En las últimas 3000, acumuló 4485. En un [segundo lote con confianza fija](fija.csv), repetimos las mismas semillas manteniendo la probabilidad de seguir un aviso en el 75 %. A consiguió 137 940 desvíos con ventaja (38,32 % de las rondas) y B consiguió 81 251 (22,57 %). Se invirtió el orden. En estas condiciones, aprender a desconfiar reduce los desvíos con ventaja. La comparación incluye también los cambios posteriores en el aprendizaje de quien emite. Este control adicional se ejecuta por consola.
+## El efecto de esperar antes de concluir
 
-La elección del refugio más rico por quien emite y el reparto a medias crean un incentivo para desviar a la otra criatura. El modelo permite aprender a explotar ese incentivo. No demuestra intención consciente ni que la mentira aparezca espontáneamente en cualquier ecosistema. Las rondas de una misma ejecución comparten memoria.
+En el [primer lote](recorridos.csv), semillas 1–100, ocho de los 200 anillos se confundieron con paisajes repetidos. Tras ver esos errores, aumentamos el umbral a ocho predicciones y comparamos ambas reglas en otras 100 semillas, con dos rutas por semilla. Cada fila resume 200 recorridos con marcas.
 
-## Reproducción técnica
+| Entorno · semillas 101–200 | [Regla rápida](reserva.csv) | [Regla prudente](prudente.csv) |
+| --- | --- | --- |
+| Anillo | 194 retornos, 6 paisajes repetidos | 200 retornos |
+| Paisaje repetido | 200 paisajes repetidos | 200 paisajes repetidos |
+| Camino aleatorio | 194 sin conclusión, 6 paisajes repetidos | 200 sin conclusión |
 
-Con Node.js 24.24.0 desde la carpeta extraída, sin instalar dependencias:
+Sin marcas, A y B producen el mismo historial de símbolos y quedan indistinguibles. Hay una limitación adicional. Cuando un patrón corto aparece por casualidad, la ausencia de marca no descarta que exista un anillo más largo. El umbral prudente reduce ese problema en la muestra, sin garantizar que siempre funcione.
+
+Recuperar una marca aporta evidencia de retorno si se respetan las reglas de persistencia y localidad. Si el entorno copiara las marcas junto al paisaje, la prueba perdería su capacidad de distinguir ambos casos. Nada aquí demuestra que se pueda detectar una simulación desde dentro ni que exista consciencia.
+
+## Reproducción
+
+Con Node.js 24.24.0, sin instalar paquetes:
 
 ```sh
 node --test test.js *.test.js
-node ensayo.js > replica.csv
-node ensayo.js --fija > replica-fija.csv
+node recorrer.js > lote-inicial.csv
+node recorrer.js --reserva > lote-rapido.csv
+node recorrer.js --reserva --prudente > lote-prudente.csv
 ```
 
-[Motor](signals.js) · [Visor](panel.js) · [Pruebas](signals.test.js) · [Ejecución por lotes](ensayo.js)
+En los CSV de lotes, axis 0 y 1 corresponden a rutas 1 y 2. active indica si se permiten marcas. size es la longitud del bloque del entorno cuando existe. period es el período estimado. hits cuenta las predicciones acertadas de la última hipótesis y rejections las hipótesis descartadas. Los resultados return, copy, ambiguous y unknown representan retorno probable, paisaje repetido, origen incierto y ausencia de conclusión.
 
-## Archivo de experimentos
+[Motor](horizon.js) · [Visor](viewer.js) · [Pruebas](horizon.test.js) · [Ensayos](recorrer.js)
+
+## Experimentos anteriores
 
 - [I · El precio de una señal](ORIGEN.md) en **origen.html**.
 - [II · El nacimiento del otro](OTRO.md) en **otro.html**.
 - [III · El dilema de la confianza](CONFIANZA.md) en **confianza.html**.
+- [IV · El precio de mentir](MENTIRAS.md) en **mentiras.html**.
