@@ -2,47 +2,48 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova Dream VI · La primera pregunta</title>
+<title>Nova Dream VII · El día que cambió el jardín</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="inquiry.css">
-<header><strong>✳ &nbsp; NOVA DREAM VI</strong><nav><a href="origen.html">I · Señales</a><a href="otro.html">II · Cesiones</a><a href="confianza.html">III · Confianza</a><a href="mentiras.html">IV · Engaño</a><a href="retorno.html">V · Retorno</a></nav></header>
+<link rel="stylesheet" href="change.css">
+<header><strong>✳ &nbsp; NOVA DREAM VII</strong><nav><a href="origen.html">I · Señales</a><a href="otro.html">II · Cesiones</a><a href="confianza.html">III · Confianza</a><a href="mentiras.html">IV · Engaño</a><a href="retorno.html">V · Retorno</a><a href="aprendiz.html">VI · Preguntas</a></nav></header>
 <main>
 <section>
-<h1>La primera pregunta</h1>
-<p>Una flor, una laguna y un enjambre. Cada fenómeno obedece a una regla oculta. La criatura dispone de treinta pruebas para averiguar cuáles son.</p>
-<div class="controls"><button id="step">Hacer la prueba</button><button id="finish">Ver desenlace</button>
-<form id="settings"><label>Semilla <input id="seed" type="number" value="17" required min="0" max="4294967295"></label><button>Nuevo mundo</button></form></div>
-<div class="line tabs"><button id="active" aria-pressed="true">A · Por información</button><button id="random" aria-pressed="false">B · Al azar</button></div>
+<h1>El día que cambió el jardín</h1>
+<p>La flor lleva tiempo obedeciendo una regla. Una mañana, la lectura contradice lo que esperaban las tres criaturas. ¿Falló el sensor o cambió el jardín?</p>
+<form id="settings">
+<label>Semilla <input id="seed" type="number" value="8" required min="0" max="4294967295"></label>
+<label>Escenario <select id="kind"><option value="noise">Fallo del sensor</option><option value="switch">Cambio conocido</option><option value="novel" selected>Regla nueva</option><option value="outside">Fuera de alcance</option></select></label>
+<button>Reiniciar</button></form>
+<div class="controls"><button id="step">Avanzar</button><button id="jump">Siguiente hallazgo</button><button id="end">Ver desenlace</button></div>
+<div class="tabs line"><button id="selective" aria-pressed="true">Repetir si hay dudas</button><button id="all" aria-pressed="false">Repetir siempre</button></div>
 <article>
-<div class="line"><small id="number"></small><small id="gain"></small></div>
+<div class="line"><small id="round"></small><small id="cost"></small></div>
 <h3 id="question"></h3>
-<canvas id="garden" width="1000" height="340" aria-label="Ilustración del jardín y del fenómeno que se está investigando"></canvas>
+<canvas id="garden" width="1000" height="340" aria-label="Representación de la lectura aceptada para la flor"></canvas>
 <p id="reading" role="status"></p>
-<div id="split"><div id="yes"></div></div>
-<div class="line"><span id="positive"></span><span id="negative"></span></div>
-<p id="examples"></p>
+<div id="alert"></div>
 </article>
-<div class="line"><label for="timeline" id="clock"></label><button id="back">← Volver una prueba</button></div>
-<input type="range" min="0" max="30" value="0" id="timeline">
-<h2>Cuaderno de investigación</h2><div id="journal"></div>
+<label for="timeline">Recorrer las 64 observaciones</label>
+<input id="timeline" type="range" min="1" max="64" value="1">
+<div class="line"><h2>Cuaderno de hallazgos</h2><button id="demo">Investigar el caso 8</button></div>
+<div id="journal"></div>
 </section>
 <aside>
-<h2>Predicciones en reserva</h2>
-<p>36 casos que la criatura nunca puede consultar. El marcador se actualiza después de cada prueba.</p>
-<div class="counts"><b id="a"></b><b id="b"></b></div>
-<table><thead><tr><th>Reglas posibles</th><th>A</th><th>B</th></tr></thead><tbody id="metrics"></tbody></table>
-<h2 id="focus"></h2>
-<div id="learned"></div>
-<button id="reveal">Mostrar reglas reales</button>
-<div id="truth" hidden></div>
-<p id="hint">Elige un grupo para revisar su próxima pregunta. El resultado solo se muestra al hacer la prueba.</p>
-<button id="save">Exportar los dos recorridos ↓</button>
+<h2>Doce casos reservados</h2>
+<p>Los tres grupos reciben las mismas lecturas. El marcador distingue aciertos, errores y abstenciones.</p>
+<table><thead><tr><th>Grupo</th><th>Bien</th><th>Error</th><th>Duda</th></tr></thead><tbody id="metrics"></tbody></table>
+<div id="models"></div>
+<h2>Coste de comprobar</h2>
+<p id="compare"></p>
+<button id="reveal">Mostrar la realidad</button>
+<p id="truth" hidden></p>
+<button id="save">Exportar ambos recorridos ↓</button>
 </aside>
 </main>
-<details><summary>¿Cómo elige una pregunta?</summary>
-<p>Hay seis condiciones que pueden estar presentes o ausentes. El motor combina hasta tres de ellas para construir 452 reglas por fenómeno. Cada prueba cambia las condiciones y permite observar un solo fenómeno. El resto del dibujo es ilustrativo.</p>
-<p>A busca una pregunta que divida las reglas compatibles en dos grupos lo más parecidos posible. Una división exacta por la mitad aporta un bit de información. B elige una prueba al azar sin repetirla. Ambas dejan de investigar fenómenos resueltos.</p>
-<p>El marcador utiliza doce configuraciones ocultas por tres fenómenos. Se predice por mayoría y un empate vale medio acierto. Acertar todas las predicciones no garantiza que quede una sola explicación.</p>
-<p>Las preguntas se construyen con una gramática programada. El sistema elige qué investigar dentro de esos límites. La semilla y el número de prueba permiten reproducir cada paso.</p></details>
-<script src="inquiry.js"></script><script src="garden.js"></script><script src="questions.js"></script>
+<details><summary>Qué pueden aprender las criaturas</summary>
+<p>A conserva la regla inicial. B y C reabren la investigación en cuanto aceptan una observación que la contradice. Buscan una regla compatible entre las 452 de la etapa VI. Si no queda ninguna, C combina condiciones para generar 512 alternativas nuevas. Si tampoco encajan, se abstiene.</p>
+<p>En el primer protocolo se repite una lectura si cualquiera de las tres predicciones previas difiere del sensor o si hay empate o abstención. En el segundo se repiten todas. Cada comprobación añade dos lecturas fiables. La mayoría decide qué dato se conserva.</p>
+<p>La flor dibujada representa el dato aceptado. Mostrar la realidad permite contrastarlo con el estado del jardín sin cambiar lo que aprenden las criaturas. El cuaderno registra cambios de hipótesis y correcciones del sensor.</p></details>
+<script src="inquiry.js"></script><script src="garden.js"></script><script src="revision.js"></script><script src="change.js"></script>
 </html>

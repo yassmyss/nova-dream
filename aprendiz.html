@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Dream VI · La primera pregunta</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="inquiry.css">
+<header><strong>✳ &nbsp; NOVA DREAM VI</strong><nav><a href="index.html">Volver a VII</a><a href="origen.html">I · Señales</a><a href="otro.html">II · Cesiones</a><a href="confianza.html">III · Confianza</a><a href="mentiras.html">IV · Engaño</a><a href="retorno.html">V · Retorno</a></nav></header>
+<main>
+<section>
+<h1>La primera pregunta</h1>
+<p>Una flor, una laguna y un enjambre. Cada fenómeno obedece a una regla oculta. La criatura dispone de treinta pruebas para averiguar cuáles son.</p>
+<div class="controls"><button id="step">Hacer la prueba</button><button id="finish">Ver desenlace</button>
+<form id="settings"><label>Semilla <input id="seed" type="number" value="17" required min="0" max="4294967295"></label><button>Nuevo mundo</button></form></div>
+<div class="line tabs"><button id="active" aria-pressed="true">A · Por información</button><button id="random" aria-pressed="false">B · Al azar</button></div>
+<article>
+<div class="line"><small id="number"></small><small id="gain"></small></div>
+<h3 id="question"></h3>
+<canvas id="garden" width="1000" height="340" aria-label="Ilustración del jardín y del fenómeno que se está investigando"></canvas>
+<p id="reading" role="status"></p>
+<div id="split"><div id="yes"></div></div>
+<div class="line"><span id="positive"></span><span id="negative"></span></div>
+<p id="examples"></p>
+</article>
+<div class="line"><label for="timeline" id="clock"></label><button id="back">← Volver una prueba</button></div>
+<input type="range" min="0" max="30" value="0" id="timeline">
+<h2>Cuaderno de investigación</h2><div id="journal"></div>
+</section>
+<aside>
+<h2>Predicciones en reserva</h2>
+<p>36 casos que la criatura nunca puede consultar. El marcador se actualiza después de cada prueba.</p>
+<div class="counts"><b id="a"></b><b id="b"></b></div>
+<table><thead><tr><th>Reglas posibles</th><th>A</th><th>B</th></tr></thead><tbody id="metrics"></tbody></table>
+<h2 id="focus"></h2>
+<div id="learned"></div>
+<button id="reveal">Mostrar reglas reales</button>
+<div id="truth" hidden></div>
+<p id="hint">Elige un grupo para revisar su próxima pregunta. El resultado solo se muestra al hacer la prueba.</p>
+<button id="save">Exportar los dos recorridos ↓</button>
+</aside>
+</main>
+<details><summary>¿Cómo elige una pregunta?</summary>
+<p>Hay seis condiciones que pueden estar presentes o ausentes. El motor combina hasta tres de ellas para construir 452 reglas por fenómeno. Cada prueba cambia las condiciones y permite observar un solo fenómeno. El resto del dibujo es ilustrativo.</p>
+<p>A busca una pregunta que divida las reglas compatibles en dos grupos lo más parecidos posible. Una división exacta por la mitad aporta un bit de información. B elige una prueba al azar sin repetirla. Ambas dejan de investigar fenómenos resueltos.</p>
+<p>El marcador utiliza doce configuraciones ocultas por tres fenómenos. Se predice por mayoría y un empate vale medio acierto. Acertar todas las predicciones no garantiza que quede una sola explicación.</p>
+<p>Las preguntas se construyen con una gramática programada. El sistema elige qué investigar dentro de esos límites. La semilla y el número de prueba permiten reproducir cada paso.</p></details>
+<script src="inquiry.js"></script><script src="garden.js"></script><script src="questions.js"></script>
+</html>

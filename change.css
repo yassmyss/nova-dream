@@ -1,0 +1,10 @@
+#settings{margin:0;justify-content:start}
+#models section{border-top:1px solid #27404a;padding:14px 0}
+#models p{margin:4px 0;font-size:14px}
+#models strong{color:#a6f8db}
+#alert,#truth{color:#ffcb98}
+#save{margin-top:14px}
+.tabs button[aria-pressed=true]{color:#a6f8db}
+#journal{margin-top:12px}
+#compare{font-size:14px}
+@media(max-width:480px){.tabs button{font-size:12px}#settings label{font-size:13px}}
