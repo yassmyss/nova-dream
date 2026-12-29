@@ -2,48 +2,51 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova Dream III · El dilema de la confianza</title>
+<title>Nova Dream IV · El precio de mentir</title>
 <link rel="stylesheet" href="style.css">
-<header><strong>✳ &nbsp; NOVA DREAM III</strong><a href="otro.html">Experimento II ↗</a><a href="origen.html">Experimento I ↗</a></header>
+<link rel="stylesheet" href="signals.css">
+<header><strong>✳ &nbsp; NOVA DREAM IV</strong><nav><a href="origen.html">I · Señales</a><a href="otro.html">II · Cesiones</a><a href="confianza.html">III · Confianza</a></nav></header>
 <main>
 <section>
-<div class="line"><h1>El dilema de la confianza</h1><span id="clock"></span></div>
+<h1>El precio de mentir</h1>
+<p>Doce criaturas, tres refugios y un aviso que promete señalar dónde hay más comida. ¿Cuánto dura la credibilidad de quien se aprovecha de ella?</p>
 <div class="controls">
-<button id="play">Pausar</button><button id="step">+1 ciclo</button><button id="finish">Ir al ciclo 2400</button>
-<select aria-label="Velocidad" id="speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select>
-<form id="reset"><label>Semilla <input id="seed" type="number" min="0" max="4294967295" value="2" required></label><label>Escasez <select id="winter"><option value="3">Normal · 3</option><option value="1">Severa · 1</option><option value="0">Sin depósitos · 0</option></select></label><button>Aplicar y reiniciar</button></form>
+<button id="play">Iniciar</button><button id="step">+1 ronda</button><button id="finish">Completar 12 000</button>
+<form id="reset"><label>Semilla <input id="seed" type="number" min="0" max="4294967295" value="2" required></label><button>Reiniciar</button></form>
 </div>
-<div class="line weather"><span id="survival"></span></div>
-<div class="line weather"><strong id="season"></strong><small id="rain"></small></div>
 <div class="line tabs">
-<button id="live" aria-pressed="true">A · Con historial</button><button id="silent" aria-pressed="false">B · Por cercanía</button>
-<label><input type="checkbox" checked id="field"> Señales</label>
+<button id="live" aria-pressed="true">A · Emisión aprendida</button><button id="silent" aria-pressed="false">B · Al azar</button>
 </div>
-<canvas id="habitat" width="1152" height="720" aria-label="Hábitat de microorganismos. Selecciona uno para examinarlo."></canvas>
-<div class="line legend"><span>✦ Alimento</span><span>◉ Azul y violeta · señales</span><span>→ Cesión de energía</span></div>
-<div class="line storage"><button id="backup">Guardar mundos ↓</button><button id="restore">Abrir mundos ↑</button><input id="file" type="file" accept=".json" hidden></div>
-<p role="status" id="status">Guarda una copia antes de cerrar o reiniciar.</p>
-<h2>Crónica <span id="which"></span></h2>
-<div id="events"></div><button id="log">Descargar crónica completa ↓</button>
+<div class="stage">
+<div class="line"><strong id="clock"></strong><small id="trust"></small></div>
+<p id="message"></p>
+<div class="sites" id="sites"></div>
+<div class="line"><button id="compare" aria-pressed="false">Ver sin aviso</button><span id="verdict"></span></div>
+<p id="explain"></p>
+</div>
+<label for="timeline">Revisar encuentros</label>
+<input type="range" min="1" value="1" id="timeline">
+<div class="line"><button id="previous">← Anterior</button><button id="find">Buscar desvío con ventaja</button><button id="next">Siguiente →</button></div>
+<p id="status" role="status">La búsqueda recorre las rondas ya simuladas. Puedes completar el ensayo en un clic.</p>
 </section>
 <aside>
-<h2>Población viva</h2>
-<div class="counts"><b id="a"></b><b id="b"></b></div>
-<canvas width="540" height="180" id="graph" aria-label="Evolución de ambas poblaciones"></canvas>
-<small id="range"></small>
+<h2>Ensayo acumulado</h2>
+<small id="rounds"></small>
 <table><thead><tr><th>Indicador</th><th>A</th><th>B</th></tr></thead><tbody id="metrics"></tbody></table>
-<h2>Microscopio</h2>
-<div class="line"><select id="target" aria-label="Elegir organismo"></select><button id="track">Seguir otro</button></div>
-<p id="info" aria-live="off"></p>
-<h2>Historial individual</h2>
-<p id="ledger"></p>
-<button id="save">Descargar registro CSV ↓</button>
+<h2>Desvíos con ventaja</h2>
+<div id="bars"></div>
+<p>Porcentaje de rondas en las que un aviso falso cambia el destino, beneficia a quien lo emite y perjudica a quien lo sigue.</p>
+<h2>Encuentro seleccionado</h2>
+<table><thead><tr><th>Comida</th><th>Real</th><th>Sin aviso</th></tr></thead><tbody id="food"></tbody></table>
+<div class="line"><button id="backup">Guardar</button><button id="restore">Abrir</button><input id="file" type="file" accept=".json" hidden></div>
+<button id="save">Exportar encuentros CSV ↓</button>
 </aside>
 </main>
-<details><summary>¿Qué significa confiar en este mundo?</summary>
-<p>En A cada criatura valora la distancia y su saldo de intercambios con cada vecino. El peso heredado puede ser positivo o negativo. Un saldo positivo indica que recibió más de lo que dio, dando más importancia a los intercambios recientes. En B se registra el mismo historial, pero se oculta a la red y se elige por cercanía. Ambos mundos pueden compartir.</p>
-<p>«Con alternativas» cuenta las cesiones con al menos dos posibles destinatarios. «Más lejos» cuenta las que se saltan a alguien más cercano. Una devolución es una cesión a quien le dio energía por última vez en los 80 ciclos anteriores. El recuerdo de los saldos dura hasta 160 ciclos. Estas medidas describen conductas, sin atribuirles intención.</p>
-<p>Elige la escasez y pulsa Aplicar y reiniciar. El número indica cuántos depósitos nuevos entran por ciclo durante la cuarta estación. Incluso con cero se conserva el alimento acumulado. Cada año dura 800 ciclos. Un mundo se extingue al perder su último individuo y ya no se repuebla.</p>
-<p>Pulsa sobre una criatura para examinarla. Su color representa el linaje. El gráfico muestra la población de ambos mundos. Puedes recuperar una copia de la etapa II desde el enlace Experimento II.</p></details>
-<script src="social.js"></script><script src="view.js"></script><script src="lab.js"></script>
+<details><summary>Reglas y límites del ensayo</summary>
+<p>Los papeles rotan al azar. Quien emite conoce los tres refugios y siempre va al más rico. Puede guardar silencio o señalar uno. Si se encuentran, reparten las seis raciones por igual. Si se separan, cada criatura recoge lo que haya en su refugio.</p>
+<p>En A la experiencia con la comida obtenida modifica la elección de futuras señales. En B la elección es aleatoria. En ambos grupos se aprende a confiar en cada individuo según el acierto de sus avisos. La confianza empieza al 75 % y se actualiza después de cada aviso, incluso si se ignoró.</p>
+<p>«Sin aviso» repite solo esa decisión con el destino inicial. Una señal falsa puede ser accidental. El ensayo mide resultados observables y no permite inferir intención. Las doce criaturas permanecen en el laboratorio durante todo el ensayo.</p>
+<p>Guarda antes de cerrar o reiniciar. El JSON permite reconstruir la ejecución y el encuentro seleccionado. Cada etapa tiene su propia página de recuperación.</p>
+</details>
+<script src="signals.js"></script><script src="panel.js"></script>
 </html>

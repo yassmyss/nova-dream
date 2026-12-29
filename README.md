@@ -1,49 +1,56 @@
-# NOVA DREAM III · El dilema de la confianza
+# NOVA DREAM IV · El precio de mentir
 
-¿Sobrevive mejor una población si puede recordar quién compartió energía con ella?
+La criatura 7 señala el norte y se dirige al sur. La 3, que también iba al sur, cambia de rumbo. ¿Quién se beneficia?
 
-En el ciclo 1711 del ensayo 8 desapareció el último individuo del mundo A. Su gemelo B llegó al final del tercer año con seis supervivientes. En otras condiciones se invirtieron los papeles.
-
-## Repite el ensayo
+## Repite el encuentro
 
 1. [Descarga el ZIP](https://github.com/yassmyss/nova-dream/archive/refs/heads/main.zip), extrae la carpeta completa y abre **index.html**. Funciona sin conexión.
-2. Elige la semilla **8** y escasez **Severa · 1**. Pulsa **Aplicar y reiniciar** y después **Ir al ciclo 2400**. Mantén visible la pestaña. Puedes pausar y avanzar de ciclo en ciclo.
-3. Alterna A y B. Selecciona una criatura para ver su peso heredado y sus últimos saldos. Prueba después la semilla **4** con **Sin depósitos · 0**. En ese caso B se extingue en el ciclo 1012 y A sobrevive al ensayo.
-4. **Guardar mundos** descarga un JSON con ambas poblaciones, memorias, azar, crónicas y muestras. **Abrir mundos** restaura el ensayo en pausa. Guarda antes de cerrar o reiniciar. Puedes exportar también el CSV y las crónicas.
+2. Con la semilla **2**, pulsa **Completar 12 000** y luego **Buscar desvío con ventaja**. La búsqueda vuelve al comienzo y encuentra la ronda 13 del grupo A.
+3. Pulsa **Ver sin aviso**. Con la señal, la criatura 7 obtiene seis raciones y la 3 consigue dos. Sin ella, habrían compartido tres cada una. La repetición conserva la elección inicial y no modifica las rondas posteriores.
+4. Cambia a B para comparar el mismo encuentro en el grupo de control. El deslizador permite revisar cualquier ronda ya generada. Los totales corresponden siempre al ensayo acumulado. Iniciar continúa desde la última ronda simulada.
 
-La cabecera da acceso a [I · El precio de una señal](ORIGEN.md) en **origen.html** y [II · El nacimiento del otro](OTRO.md) en **otro.html**. Las copias JSON de cada etapa se abren en su propia página.
+**Guardar** descarga un JSON con la versión, semilla, número de rondas, grupo y posición seleccionada. **Abrir** reconstruye el ensayo de forma determinista. Guarda antes de cerrar o reiniciar. El CSV incluye los dos grupos. Las ubicaciones 0, 1 y 2 son norte, este y sur. El valor −1 indica silencio. beforeS y beforeR son las raciones sin aviso, afterS y afterR las reales, para emisor y receptor respectivamente.
 
-## Qué se compara
+## Diseño
 
-Ambos mundos comienzan con 72 criaturas idénticas por pareja y la misma secuencia de depósitos. Conservan las [reglas de energía, reproducción, señales y aprendizaje de II](OTRO.md). En III ambos pueden dar dos unidades y reconocen candidatos a menos de tres celdas, incluso al otro lado de un borde.
+Este experimento aislado mantiene doce individuos y cambia sus papeles al azar. No hay reproducción ni extinción. Las etapas anteriores siguen disponibles con sus propias copias y reglas.
 
-- **A · Con historial.** Cada individuo lleva hasta 12 cuentas personales. Recibir suma uno y dar resta uno. El saldo se multiplica por 0,985 por cada ciclo transcurrido y se descarta tras 160 ciclos sin intercambio. Cada posible receptor obtiene una puntuación igual a `peso × tanh(saldo / 3) − distancia² / 9`. Gana la más alta. El peso inicial está entre −2 y 2 y puede variar hasta ±0,12 al heredarse dentro de esos límites. Los saldos no se heredan.
-- **B · Por cercanía.** El sistema anota los intercambios, pero presenta saldo cero al organismo. Gana el vecino más cercano. En ambos grupos se desempata por orden de recorrido y la red todavía puede decidir no entregar nada.
-- **Interpretación.** En A el saldo transformado del destinatario también entra en la red en lugar del indicador del último donante de II. Por eso se mide el efecto conjunto del historial sobre elección y comportamiento. El modelo no separa ambos mecanismos ni mide confianza psicológica.
+- En cada ronda se sortean dos individuos distintos y se reparten seis, dos y cero raciones entre tres refugios. Quien emite conoce la distribución y va siempre al más rico. Puede señalar cualquiera de los tres como el mejor o guardar silencio. Las señales son gratuitas.
+- El receptor inicializa su confianza en cada emisor al 75 %. Acierta por su cuenta el 60 % de las veces en promedio. Si hay aviso, lo sigue con la probabilidad que marca su confianza. Después conoce la distribución real, incluso si ignoró el aviso. La confianza nueva vale 0,85 veces la anterior más 0,15 si acertó el emisor.
+- **A** aprende cuatro valores individuales según la acción de señalar el lugar más rico, el intermedio, el vacío o callar. Empiezan en cero. Explora al azar el 15 % de las veces y el resto escoge el mayor valor, desempatando al azar. El valor elegido se acerca un 12 % a las raciones propias obtenidas. No recibe puntos por mentir. **B** mantiene esos valores a cero, por lo que emite al azar. En ambos grupos se aprende a quién escuchar.
+- Los grupos comparten sorteos por semilla. Un aviso falso señala un refugio que no es el más rico. Un desvío con ventaja exige además que el receptor cambie de destino, que gane comida el emisor y que pierda comida el receptor respecto al silencio en esa ronda. Este contraste local no reconstruye una historia alternativa completa.
 
-«Con alternativas» cuenta cesiones con dos o más candidatos. «Más lejos» cuenta las que eligieron a alguien estrictamente más distante. Las devoluciones usan el mismo criterio de 80 ciclos de II. Las flechas muestran cesiones recientes entre supervivientes que no cruzan los bordes. El gráfico conserva en pantalla las últimas 240 muestras. El CSV incluye una muestra cada diez ciclos y la final.
+## 30 pares de ensayos
 
-## Resultados de tres años simulados
+[Resultados por bloques de 3000 rondas](senales.csv) · 30 semillas × 12 000 rondas × 2 grupos.
 
-Cada año tiene cuatro estaciones de 200 ciclos. Las tres primeras aportan 10, 16 y 8 depósitos por ciclo. Solo se varía la cuarta. Los nutrientes acumulados permanecen disponibles incluso cuando no hay depósitos nuevos. Un mundo sin individuos no se repuebla.
+| Indicador | A · Aprendizaje | B · Azar |
+| --- | ---: | ---: |
+| Rondas | 360 000 | 360 000 |
+| Avisos | 295 765 | 270 588 |
+| Avisos falsos | 260 819 | 180 513 |
+| Desvíos con ventaja | 23 698 | 40 429 |
+| Desvíos con ventaja por ronda | 6,58 % | 11,23 % |
+| Raciones obtenidas por quienes emitían o callaban | 1 569 156 | 1 593 066 |
 
-| Depósitos por ciclo en escasez | Extinciones A | Extinciones B | Población final media A | Población final media B |
-| --- | ---: | ---: | ---: | ---: |
-| 3 | 0/10 | 0/10 | 45,2 | 46,0 |
-| 1 | 1/10 | 0/10 | 23,1 | 40,3 |
-| 0 | 3/10 | 2/10 | 11,4 | 15,3 |
+En A hubo más avisos falsos y menos desvíos con ventaja. En las primeras 3000 rondas de cada semilla, el grupo A acumuló 10 446 desvíos con ventaja. En las últimas 3000, acumuló 4485. En un [segundo lote con confianza fija](fija.csv), repetimos las mismas semillas manteniendo la probabilidad de seguir un aviso en el 75 %. A consiguió 137 940 desvíos con ventaja (38,32 % de las rondas) y B consiguió 81 251 (22,57 %). Se invirtió el orden. En estas condiciones, aprender a desconfiar reduce los desvíos con ventaja. La comparación incluye también los cambios posteriores en el aprendizaje de quien emite. Este control adicional se ejecuta por consola.
 
-[Datos de los 60 mundos](extinciones.csv). Las medias incluyen los ceros. Se repitieron las semillas 1 a 10 en los tres escenarios, por lo que las corridas de una misma semilla comparten parte de su historia. Seis extinciones en este conjunto no bastan para afirmar que recordar intercambios cause extinciones en general.
+La elección del refugio más rico por quien emite y el reparto a medias crean un incentivo para desviar a la otra criatura. El modelo permite aprender a explotar ese incentivo. No demuestra intención consciente ni que la mentira aparezca espontáneamente en cualquier ecosistema. Las rondas de una misma ejecución comparten memoria.
 
 ## Reproducción técnica
 
-Con Node.js 24.24.0, desde la carpeta extraída y sin instalar paquetes:
+Con Node.js 24.24.0 desde la carpeta extraída, sin instalar dependencias:
 
 ```sh
-node --test test.js social.test.js trust.test.js
-node extinction.js 10 2400 > replica.csv
+node --test test.js *.test.js
+node ensayo.js > replica.csv
+node ensayo.js --fija > replica-fija.csv
 ```
 
-El primer argumento fija el número de semillas desde 1 y el segundo el máximo de ciclos. En el CSV, winter indica los depósitos por ciclo de escasez, choices las cesiones con alternativas, detours las dirigidas a alguien más lejano, minimum la menor población viva registrada, extinct la extinción (1 o 0) y time el último ciclo activo. La interfaz incluye además el reloj común cycle. Distintos motores de JavaScript pueden producir trayectorias distintas.
+[Motor](signals.js) · [Visor](panel.js) · [Pruebas](signals.test.js) · [Ejecución por lotes](ensayo.js)
 
-[Motor de II y III](social.js) · [Interfaz](lab.js) · [Ensayos](extinction.js) · [Pruebas de III](trust.test.js)
+## Archivo de experimentos
+
+- [I · El precio de una señal](ORIGEN.md) en **origen.html**.
+- [II · El nacimiento del otro](OTRO.md) en **otro.html**.
+- [III · El dilema de la confianza](CONFIANZA.md) en **confianza.html**.
