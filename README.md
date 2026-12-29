@@ -1,49 +1,49 @@
-# NOVA DREAM II · El nacimiento del otro
+# NOVA DREAM III · El dilema de la confianza
 
-¿Qué cambia cuando una criatura puede entregar parte de su energía a otra?
+¿Sobrevive mejor una población si puede recordar quién compartió energía con ella?
 
-Dos poblaciones empiezan con los mismos 72 organismos. En **A** la red neuronal de cada individuo puede ordenar una cesión. En **B** se calcula la misma decisión pero se bloquea la transferencia. No hay recompensa por compartir. Ambas poblaciones se enfrentan a las mismas estaciones.
+En el ciclo 1711 del ensayo 8 desapareció el último individuo del mundo A. Su gemelo B llegó al final del tercer año con seis supervivientes. En otras condiciones se invirtieron los papeles.
 
-## Cómo observar el experimento
+## Repite el ensayo
 
-Descarga el [ZIP del repositorio](https://github.com/yassmyss/nova-dream/archive/refs/heads/main.zip), extrae la carpeta completa y abre **index.html**. La aplicación funciona sin conexión. Puedes volver al [primer experimento](ORIGEN.md) desde la cabecera o abriendo **origen.html**.
+1. [Descarga el ZIP](https://github.com/yassmyss/nova-dream/archive/refs/heads/main.zip), extrae la carpeta completa y abre **index.html**. Funciona sin conexión.
+2. Elige la semilla **8** y escasez **Severa · 1**. Pulsa **Aplicar y reiniciar** y después **Ir al ciclo 2400**. Mantén visible la pestaña. Puedes pausar y avanzar de ciclo en ciclo.
+3. Alterna A y B. Selecciona una criatura para ver su peso heredado y sus últimos saldos. Prueba después la semilla **4** con **Sin depósitos · 0**. En ese caso B se extingue en el ciclo 1012 y A sobrevive al ensayo.
+4. **Guardar mundos** descarga un JSON con ambas poblaciones, memorias, azar, crónicas y muestras. **Abrir mundos** restaura el ensayo en pausa. Guarda antes de cerrar o reiniciar. Puedes exportar también el CSV y las crónicas.
 
-1. Prueba la semilla **2**. Pausa, elige una criatura y mira cuánto ha dado y recibido. Usa +1 ciclo para inspeccionar las flechas de intercambio. Las flechas solo se dibujan cuando ambos participantes sobreviven al ciclo y la conexión no cruza el borde.
-2. Cambia de A a B sin detener el tiempo. El gráfico muestra las últimas 240 muestras, tomadas cada diez ciclos. La pestaña en segundo plano detiene el reloj.
-3. Observa los ciclos 600 a 800. Al pasar del declive a la escasez, los depósitos de alimento por ciclo bajan de ocho a tres. La población puede sobrevivir, reducirse o desaparecer.
-4. **Guardar mundos** pausa y descarga un JSON. **Abrir mundos** restaura ambos estados, sus generadores aleatorios, contadores, memoria, registro y muestras. Pulsa Iniciar para continuar. La velocidad, selección y pestaña visible son preferencias de la interfaz y quedan fuera de la copia. No hay guardado automático.
-5. Descarga el CSV para analizar ambos mundos o la crónica para leer los hitos. Al reiniciar o cerrar se pierde lo que no hayas guardado.
+La cabecera da acceso a [I · El precio de una señal](ORIGEN.md) en **origen.html** y [II · El nacimiento del otro](OTRO.md) en **otro.html**. Las copias JSON de cada etapa se abren en su propia página.
 
-## Reglas y límites
+## Qué se compara
 
-- Cada año dura 800 ciclos. Brote, abundancia, declive y escasez duran 200 cada uno, con 10, 16, 8 y 3 depósitos por ciclo. Cada celda almacena una ración de seis unidades. Las coordenadas se repiten entre A y B aunque la comida disponible cambia según el consumo.
-- En una superficie de 96 × 60 con bordes conectados, cada criatura identifica a la más cercana a menos de tres celdas. La red recibe 13 entradas que incluyen alimento, energía, dos campos de señales, memoria interna, presencia y energía de la vecina, reconocimiento del último donante y una asociación aprendida.
-- Seis salidas controlan velocidad, giro, señales azul y violeta, memoria y decisión de ceder. Cada señal cuesta 0,12 veces su intensidad. Cada celda conserva un 42 % de su señal y recibe el 11 % de cada vecino cardinal. No hay significados prefijados.
-- Si la última salida supera 0,65 y hay más de dos unidades de energía, A puede transferir dos a su vecino. Las decisiones se toman antes de mover a nadie. En caso de varios donantes se recuerda al último procesado. Una devolución cuenta si el destinatario fue el último donante en los 80 ciclos previos. Puede haber varias devoluciones por un solo regalo. Dos cesiones simultáneas sin historia previa no cuentan como devoluciones.
-- Cada organismo retiene el 97 % de su asociación anterior y suma el 3 % de la diferencia percibida entre señales, multiplicada por 1 al comer o por −0,1 si no come. Este aprendizaje sencillo puede influir en la siguiente decisión. Al dividirse con 84 unidades, la descendencia hereda la mitad del valor aprendido y 78 pesos con un 8 % de probabilidad individual de mutar. Los recuerdos de individuos no se heredan. La edad máxima es de 650 ciclos.
-- La crónica registra estaciones, primeras cesiones y devoluciones, primera cesión entre linajes, cada 500 cesiones, récords de generación y extinciones. Es una selección de hitos. El CSV contiene contadores acumulados, no un registro de cada interacción.
+Ambos mundos comienzan con 72 criaturas idénticas por pareja y la misma secuencia de depósitos. Conservan las [reglas de energía, reproducción, señales y aprendizaje de II](OTRO.md). En III ambos pueden dar dos unidades y reconocen candidatos a menos de tres celdas, incluso al otro lado de un borde.
 
-## Tres años en veinte mundos
+- **A · Con historial.** Cada individuo lleva hasta 12 cuentas personales. Recibir suma uno y dar resta uno. El saldo se multiplica por 0,985 por cada ciclo transcurrido y se descarta tras 160 ciclos sin intercambio. Cada posible receptor obtiene una puntuación igual a `peso × tanh(saldo / 3) − distancia² / 9`. Gana la más alta. El peso inicial está entre −2 y 2 y puede variar hasta ±0,12 al heredarse dentro de esos límites. Los saldos no se heredan.
+- **B · Por cercanía.** El sistema anota los intercambios, pero presenta saldo cero al organismo. Gana el vecino más cercano. En ambos grupos se desempata por orden de recorrido y la red todavía puede decidir no entregar nada.
+- **Interpretación.** En A el saldo transformado del destinatario también entra en la red en lugar del indicador del último donante de II. Por eso se mide el efecto conjunto del historial sobre elección y comportamiento. El modelo no separa ambos mecanismos ni mide confianza psicológica.
 
-[Datos de la primera ejecución](estaciones.csv) con Node.js 24.24.0, semillas 1 a 10, 2400 ciclos. Para reproducirlos desde la carpeta del proyecto sin instalar paquetes adicionales:
+«Con alternativas» cuenta cesiones con dos o más candidatos. «Más lejos» cuenta las que eligieron a alguien estrictamente más distante. Las devoluciones usan el mismo criterio de 80 ciclos de II. Las flechas muestran cesiones recientes entre supervivientes que no cruzan los bordes. El gráfico conserva en pantalla las últimas 240 muestras. El CSV incluye una muestra cada diez ciclos y la final.
+
+## Resultados de tres años simulados
+
+Cada año tiene cuatro estaciones de 200 ciclos. Las tres primeras aportan 10, 16 y 8 depósitos por ciclo. Solo se varía la cuarta. Los nutrientes acumulados permanecen disponibles incluso cuando no hay depósitos nuevos. Un mundo sin individuos no se repuebla.
+
+| Depósitos por ciclo en escasez | Extinciones A | Extinciones B | Población final media A | Población final media B |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 0/10 | 0/10 | 45,2 | 46,0 |
+| 1 | 1/10 | 0/10 | 23,1 | 40,3 |
+| 0 | 3/10 | 2/10 | 11,4 | 15,3 |
+
+[Datos de los 60 mundos](extinciones.csv). Las medias incluyen los ceros. Se repitieron las semillas 1 a 10 en los tres escenarios, por lo que las corridas de una misma semilla comparten parte de su historia. Seis extinciones en este conjunto no bastan para afirmar que recordar intercambios cause extinciones en general.
+
+## Reproducción técnica
+
+Con Node.js 24.24.0, desde la carpeta extraída y sin instalar paquetes:
 
 ```sh
-node --test test.js social.test.js
-node pares.js 10 2400 > replica.csv
+node --test test.js social.test.js trust.test.js
+node extinction.js 10 2400 > replica.csv
 ```
 
-| Semilla | Población A | Población B | Cesiones A | Devoluciones A |
-| --- | ---: | ---: | ---: | ---: |
-| 2 | 32 | 25 | 22 628 | 14 426 |
-| 6 | 63 | 34 | 9 226 | 1 625 |
-| 10 | 31 | 71 | 1 276 | 394 |
+El primer argumento fija el número de semillas desde 1 y el segundo el máximo de ciclos. En el CSV, winter indica los depósitos por ciclo de escasez, choices las cesiones con alternativas, detours las dirigidas a alguien más lejano, minimum la menor población viva registrada, extinct la extinción (1 o 0) y time el último ciclo activo. La interfaz incluye además el reloj común cycle. Distintos motores de JavaScript pueden producir trayectorias distintas.
 
-Al final de la última estación de escasez, A tenía más individuos en cinco pares, menos en cuatro y los mismos en uno. Las medias finales fueron 38,7 y 39,6. Este corte temporal y diez semillas no permiten concluir que compartir favorezca la supervivencia.
-
-Los intercambios pueden repetirse por proximidad, parentesco o activación constante de una salida. Para estudiar reciprocidad sería útil repetir la prueba con las identidades recordadas barajadas, manteniendo la posibilidad de dar. El modelo no evalúa intenciones ni consciencia.
-
-## Código
-
-[Motor](social.js) · [Interfaz](lab.js) · [Dibujo compartido](view.js) · [Ensayos por lotes](pares.js) · [Pruebas de la segunda etapa](social.test.js)
-
-En el CSV, gifts cuenta cesiones, cross las que cruzan linajes fundadores y returns las devoluciones. generation es el máximo histórico. En la descarga interactiva cycle es el reloj común y time se detiene si ese mundo se extingue. Para replicar trayectorias exactas conviene usar el mismo motor y versión de JavaScript.
+[Motor de II y III](social.js) · [Interfaz](lab.js) · [Ensayos](extinction.js) · [Pruebas de III](trust.test.js)

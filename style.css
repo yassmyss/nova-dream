@@ -42,3 +42,7 @@ header a{color:#c3dadf;font:14px system-ui;letter-spacing:0}
 .legend span:nth-child(3){color:#ffd778}
 section{min-width:0}
 @media(max-width:480px){.tabs button,.storage button{font-size:13px}.tabs label{width:100%}}
+#ledger{color:#abdacf;font:14px/1.6 monospace}
+#survival{color:#a6f8db;font:15px/1.6 monospace;white-space:pre-wrap}
+#reset{flex-wrap:wrap}
+button:disabled{opacity:.55;cursor:default}

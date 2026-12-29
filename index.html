@@ -2,20 +2,21 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nova Dream · Vida artificial</title>
+<title>Nova Dream III · El dilema de la confianza</title>
 <link rel="stylesheet" href="style.css">
-<header><strong>✳ &nbsp; NOVA DREAM II</strong><a href="origen.html">Experimento I ↗</a></header>
+<header><strong>✳ &nbsp; NOVA DREAM III</strong><a href="otro.html">Experimento II ↗</a><a href="origen.html">Experimento I ↗</a></header>
 <main>
 <section>
-<div class="line"><h1>El nacimiento del otro</h1><span id="clock"></span></div>
+<div class="line"><h1>El dilema de la confianza</h1><span id="clock"></span></div>
 <div class="controls">
-<button id="play">Pausar</button><button id="step">+1 ciclo</button>
+<button id="play">Pausar</button><button id="step">+1 ciclo</button><button id="finish">Ir al ciclo 2400</button>
 <select aria-label="Velocidad" id="speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select>
-<form id="reset"><label>Semilla <input id="seed" type="number" min="0" max="4294967295" value="2" required></label><button>Reiniciar</button></form>
+<form id="reset"><label>Semilla <input id="seed" type="number" min="0" max="4294967295" value="2" required></label><label>Escasez <select id="winter"><option value="3">Normal · 3</option><option value="1">Severa · 1</option><option value="0">Sin depósitos · 0</option></select></label><button>Aplicar y reiniciar</button></form>
 </div>
+<div class="line weather"><span id="survival"></span></div>
 <div class="line weather"><strong id="season"></strong><small id="rain"></small></div>
 <div class="line tabs">
-<button id="live" aria-pressed="true">A · Puede ceder</button><button id="silent" aria-pressed="false">B · Sin cesión</button>
+<button id="live" aria-pressed="true">A · Con historial</button><button id="silent" aria-pressed="false">B · Por cercanía</button>
 <label><input type="checkbox" checked id="field"> Señales</label>
 </div>
 <canvas id="habitat" width="1152" height="720" aria-label="Hábitat de microorganismos. Selecciona uno para examinarlo."></canvas>
@@ -34,12 +35,15 @@
 <h2>Microscopio</h2>
 <div class="line"><select id="target" aria-label="Elegir organismo"></select><button id="track">Seguir otro</button></div>
 <p id="info" aria-live="off"></p>
+<h2>Historial individual</h2>
+<p id="ledger"></p>
 <button id="save">Descargar registro CSV ↓</button>
 </aside>
 </main>
-<details><summary>¿Qué significa una devolución?</summary>
-<p>En A cada organismo puede dar dos unidades de energía a su vecino más próximo a menos de tres celdas. En B esa acción está bloqueada. Ambos perciben las dos señales y afrontan las mismas estaciones. La casilla de señales solo afecta al dibujo.</p>
-<p>Una devolución es una cesión a quien le dio energía por última vez en los 80 ciclos anteriores. Puede repetirse varias veces. La proximidad y la herencia también producen intercambios, por lo que este contador por sí solo no demuestra cooperación.</p>
-<p>El color de cada cuerpo identifica su familia fundadora. Pulsa sobre uno para seguirlo. Las líneas doradas apuntan al receptor. La crónica recoge hitos y extinciones. Las copias JSON incluyen ambos mundos, su historia y las muestras del gráfico.</p></details>
+<details><summary>¿Qué significa confiar en este mundo?</summary>
+<p>En A cada criatura valora la distancia y su saldo de intercambios con cada vecino. El peso heredado puede ser positivo o negativo. Un saldo positivo indica que recibió más de lo que dio, dando más importancia a los intercambios recientes. En B se registra el mismo historial, pero se oculta a la red y se elige por cercanía. Ambos mundos pueden compartir.</p>
+<p>«Con alternativas» cuenta las cesiones con al menos dos posibles destinatarios. «Más lejos» cuenta las que se saltan a alguien más cercano. Una devolución es una cesión a quien le dio energía por última vez en los 80 ciclos anteriores. El recuerdo de los saldos dura hasta 160 ciclos. Estas medidas describen conductas, sin atribuirles intención.</p>
+<p>Elige la escasez y pulsa Aplicar y reiniciar. El número indica cuántos depósitos nuevos entran por ciclo durante la cuarta estación. Incluso con cero se conserva el alimento acumulado. Cada año dura 800 ciclos. Un mundo se extingue al perder su último individuo y ya no se repuebla.</p>
+<p>Pulsa sobre una criatura para examinarla. Su color representa el linaje. El gráfico muestra la población de ambos mundos. Puedes recuperar una copia de la etapa II desde el enlace Experimento II.</p></details>
 <script src="social.js"></script><script src="view.js"></script><script src="lab.js"></script>
 </html>
