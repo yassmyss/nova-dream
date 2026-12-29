@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Dream · Vida artificial</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>✳ &nbsp; NOVA DREAM</strong><span>LABORATORIO DE VIDA ARTIFICIAL</span></header>
+<main>
+<section>
+<div class="line"><h1>El precio de una señal</h1><span id="clock"></span></div>
+<div class="controls">
+<button id="play">Pausar</button><button id="step">+1 ciclo</button>
+<select aria-label="Velocidad" id="speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select>
+<form id="reset"><label>Semilla <input id="seed" type="number" min="0" max="4294967295" value="2" required></label><button>Reiniciar</button></form>
+</div>
+<div class="line tabs">
+<button id="live" aria-pressed="true">A · Con recepción</button><button id="silent" aria-pressed="false">B · Sin recepción</button>
+<label><input type="checkbox" checked id="field"> Señales</label>
+</div>
+<canvas id="habitat" width="1152" height="720" aria-label="Hábitat de microorganismos. Selecciona uno para examinarlo."></canvas>
+<div class="line legend"><span>✦ Alimento</span><span>◉ Señal</span><span>Color del organismo = linaje</span></div>
+</section>
+<aside>
+<h2>Población viva</h2>
+<div class="counts"><b id="a"></b><b id="b"></b></div>
+<canvas width="540" height="180" id="graph" aria-label="Evolución de ambas poblaciones"></canvas>
+<small id="range"></small>
+<table><thead><tr><th>Indicador</th><th>A</th><th>B</th></tr></thead><tbody id="metrics"></tbody></table>
+<h2>Microscopio</h2>
+<div class="line"><select id="target" aria-label="Elegir organismo"></select><button id="track">Seguir otro</button></div>
+<p id="info" aria-live="off"></p>
+<button id="save">Descargar registro CSV ↓</button>
+</aside>
+</main>
+<details><summary>¿Qué estoy observando?</summary>
+<p>Dos mundos arrancan con los mismos 72 organismos y reciben la misma lluvia de alimento. Cada criatura gasta energía al moverse y emitir. Al reunir 84 unidades se divide y su descendencia puede heredar mutaciones. El borde opuesto es la continuación del mapa.</p>
+<p>En A la red neuronal de cada organismo percibe el campo de señales, incluido su propio rastro. En B esas entradas valen cero. Ocultar las señales solo cambia la vista. Pulsa sobre un organismo para seguirlo o elígelo en el microscopio.</p>
+<p>Una emisión media alta indica actividad, no demuestra comunicación. Compara varias semillas. El registro incluye ambos mundos cada diez ciclos y el estado actual. Reiniciar borra el registro de la sesión.</p></details>
+<script src="world.js"></script><script src="view.js"></script><script src="app.js"></script>
+</html>

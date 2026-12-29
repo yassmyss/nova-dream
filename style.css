@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:auto;max-width:1480px;padding:0 4vw 40px;color:#e6eeed;background:#080e13;font:15px/1.5 system-ui,sans-serif}
+header,.line,.controls,form,.counts{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #24313a;padding:23px 0;letter-spacing:3px;color:#a6f8db}
+header span,small,.legend,#clock{font:12px monospace;color:#adc1c9}
+main{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:3vw;padding:26px 0}
+h1{font:normal clamp(27px,3vw,49px) Georgia,serif;margin:0}
+.controls{justify-content:start;margin:20px 0}
+form{margin-left:auto}
+button,select,input{font:inherit;font-size:14px;color:inherit;background:#101d26;border:1px solid #30434d;border-radius:7px;min-height:38px;padding:6px 11px;cursor:pointer}
+input[type=number]{width:94px;cursor:text}
+input[type=checkbox]{min-height:0;accent-color:#7ee6c4;vertical-align:middle}
+button:hover,select:hover{border-color:#a6f8db}
+#play{background:#a6f8db;color:#09231f;min-width:88px}
+.tabs{justify-content:start;gap:4px}
+.tabs button{background:transparent;border-color:transparent;padding:5px}
+.tabs label{margin-left:auto;font-size:13px}
+#live[aria-pressed=true],#a,td:nth-child(2){color:#8cf2d3}
+#silent[aria-pressed=true],#b,td:last-child{color:#ffb385}
+.tabs button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+canvas{display:block;width:100%;border-radius:10px}
+#habitat{cursor:crosshair;margin:10px 0 14px;outline:1px solid #263945}
+.legend span:first-child{color:#fbd88c}
+.legend span:nth-child(2){color:#73dfff}
+aside{padding:20px;background:#0e171f;border:1px solid #25333d;border-radius:14px}
+h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;margin:0 0 9px}
+.counts{font:26px monospace}
+table{width:100%;font-size:14px;text-align:right;margin:14px 0 24px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #24313a;padding:5px 0}
+th:first-child,td:first-child{text-align:left;color:#b2c6cb}
+p{color:#c1d2d7;max-width:80ch}
+#info{min-height:65px;font-size:14px}
+#save{width:100%}
+details{border-top:1px solid #25333d;padding:18px 0}
+summary{cursor:pointer}
+@media(max-width:940px){main{grid-template-columns:1fr}form{margin:0}header span{display:none}#graph{max-width:420px}.tabs label{margin:0}.legend{gap:6px}.legend span{font-size:11px}}
