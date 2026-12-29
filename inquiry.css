@@ -1,0 +1,14 @@
+nav{display:flex;flex-wrap:wrap;gap:14px}
+article{margin:12px 0;padding:18px;border:1px solid #294657;border-radius:14px;background:#0d1924}
+h3{font:normal clamp(22px,2.4vw,34px)/1.2 Georgia,serif;margin:16px 0}
+#timeline{width:100%;margin:0 0 15px;accent-color:#a6f8db}
+#journal{white-space:pre-wrap;line-height:1.75;color:#b9cfdd;max-height:270px;overflow:auto}
+#split{height:9px;border-radius:9px;background:#ffb385;overflow:hidden;margin:12px 0}
+#yes{height:100%;background:#8cf2d3}
+#positive,#active[aria-pressed=true]{color:#8cf2d3}
+#negative,#random[aria-pressed=true]{color:#ffb385}
+#examples,#hint{font-size:14px;color:#b2c4cd;white-space:pre-line}
+#step{background:#a6f8db;color:#09231f}
+#truth p{color:#ffd69c}
+button:disabled{opacity:.5;cursor:default}
+@media(max-width:600px){article{padding:10px}nav{gap:9px}#settings{margin:0}.counts{font-size:22px}}

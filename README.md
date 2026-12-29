@@ -1,60 +1,61 @@
-# NOVA DREAM V · ¿He vuelto?
+# NOVA DREAM VI · La primera pregunta
 
-Un camino circular y una sucesión de paisajes idénticos pueden producir exactamente las mismas observaciones. ¿Qué tendría que hacer una criatura para distinguirlos?
+«¿Se abrirá la flor con viento y calor, pero sin luz ni lluvia ni niebla ni sonido?»
 
-Este laboratorio explora una parte de una pregunta más amplia sobre los límites de lo que se puede averiguar desde dentro de un mundo. La criatura recibe dos datos por paso, un símbolo y la presencia o ausencia de una marca. No recibe el mapa, el tipo de camino ni su longitud.
+Es la primera pregunta de la semilla 17. El programa la construye al elegir un fenómeno y una combinación de condiciones. Su objetivo es descubrir las reglas de un jardín con un máximo de 30 observaciones.
 
-## El error de la semilla 17
+## Visita el jardín
 
 [Descarga el ZIP](https://github.com/yassmyss/nova-dream/archive/refs/heads/main.zip), extrae la carpeta completa y abre **index.html**. Funciona sin conexión.
 
-1. Deja la semilla 17, la ruta 1 y el camino A. Selecciona **1 · Rápida**, pulsa **Reiniciar** y después **Ver desenlace**. Tres símbolos iguales bastan para que la criatura proponga un período de un paso y se equivoque.
-2. Cambia a **8 · Prudente**, reinicia y pulsa **Siguiente hallazgo** varias veces. La predicción falla en la lectura 4. En la 56 reconoce dos bloques de 28 y deja una marca. En la 84 vuelve a verla.
-3. Cambia al camino B. Los símbolos son idénticos. Esta vez falta la marca. Compara los dictámenes con el control **Sin dejar marcas**.
-4. Activa **Mostrar la estructura** para contrastar la conclusión con el entorno real. En C puedes avanzar hasta las 256 lecturas. El CSV incluye los seis recorridos completos de la configuración activa, incluso si detienes la reproducción.
+1. Deja la semilla 17. El grupo A muestra la pregunta que ha elegido y cuántas reglas predicen cada respuesta. Las dos frases bajo la barra son ejemplos de reglas rivales.
+2. Pulsa **Hacer la prueba**. Solo se observa el fenómeno marcado. La ilustración es decorativa, los demás elementos no revelan información. **Siguiente pregunta** muestra la decisión posterior.
+3. Cambia al grupo B en el mismo paso o mueve el deslizador para revisar el cuaderno. **Ver desenlace** lleva al final de las dos investigaciones. El panel indica cuántas pruebas necesitó cada grupo.
+4. Pulsa **Mostrar reglas reales** para contrastar las conclusiones. En esta semilla, A predice correctamente 36 de 36 casos reservados y B acierta 29.
+5. Para volver a una sesión, introduce su semilla, pulsa **Nuevo mundo** y selecciona el paso. La descarga CSV incluye los recorridos completos, incluso si estás revisando una pregunta anterior.
 
-La luz blanca identifica el símbolo actual. Un rombo dorado encima de una casilla indica escritura o presencia de una marca. Las dos rutas son secuencias independientes para cada semilla. Cada camino deja de avanzar cuando llega a su conclusión. Las opciones se aplican al reiniciar.
+## Cómo se construye una pregunta
 
-## Qué está programado y qué se infiere
+Hay seis factores binarios, luz, lluvia, viento, calor, niebla y sonido. El motor genera 452 reglas distintas combinando de una a tres condiciones presentes o ausentes mediante «y» u «o». Para cada semilla se escoge una regla por fenómeno. Una prueba fija los seis factores y permite observar solo la flor, la laguna o las luciérnagas.
 
-El entorno genera cinco símbolos posibles. En A el camino se cierra tras 9 a 32 celdas. En B la misma decoración se repite sobre celdas distintas. En C se generan símbolos pseudoaleatorios sin imponer un período dentro del recorrido. Las marcas son persistentes, locales y no se copian.
+De las 64 configuraciones, 52 se pueden probar y 12 quedan ocultas para evaluar predicciones sobre los tres fenómenos. El evaluador conoce las respuestas de estos 36 casos. La función que decide las preguntas solo recibe las configuraciones disponibles, su memoria de hipótesis y un generador de desempates. El marcador y las soluciones reveladas en pantalla no intervienen en el aprendizaje.
 
-El algoritmo de exploración es deliberadamente sencillo. Avanza en una dirección. Busca el período más corto que explique toda su memoria desde el inicio y exige al menos dos bloques completos. Cuando encuentra un candidato, puede marcar la celda. Predice cada símbolo siguiente antes de observarlo. Una discrepancia descarta la propuesta. Al completar un bloque de predicciones y alcanzar el mínimo exigido, comprueba la marca.
+- **A · Por información.** Para cada prueba posible calcula qué proporción de las reglas aún compatibles daría un sí. Elige la que maximiza la entropía binaria de esa respuesta. Una división del 50 % frente al 50 % aporta un bit de información esperada. Si ninguna prueba distingue hipótesis, se detiene.
+- **B · Al azar.** Elige al azar entre las pruebas disponibles. Puede elegir preguntas cuya respuesta ya sea unánime.
+- **Ambos** descartan las reglas contradichas, evitan repetir pruebas y dejan de investigar fenómenos resueltos. Cuando una investigación termina pronto, se conserva su última predicción para las comparaciones posteriores.
 
-El período y el momento de la prueba se calculan a partir de las observaciones. El repertorio de hipótesis, el uso de marcas y las reglas de decisión los diseñamos de antemano. Las frases del cuaderno son descripciones de esos pasos. El agente no inventa el método ni tiene acceso al código de su entorno.
+La estructura de las preguntas, los fenómenos y el criterio de selección están programados. La combinación concreta se calcula durante el ensayo. El agente puede adaptar su investigación pero no inventa conceptos ni decide sus propios objetivos. Una curiosidad reproducible es que invertir todas las respuestas puede conservar el recorrido. La gramática incluye la regla opuesta a cada hipótesis, así que los tamaños de las dos ramas se intercambian sin modificar la información esperada.
 
-## El efecto de esperar antes de concluir
+## Resultados en cien jardines
 
-En el [primer lote](recorridos.csv), semillas 1–100, ocho de los 200 anillos se confundieron con paisajes repetidos. Tras ver esos errores, aumentamos el umbral a ocho predicciones y comparamos ambas reglas en otras 100 semillas, con dos rutas por semilla. Cada fila resume 200 recorridos con marcas.
+[Datos por semilla y presupuesto](preguntas.csv). Cada porcentaje resume 3600 predicciones, con medio acierto cuando hay empate. Se emplean las mismas semillas 1 a 100 y las mismas reservas para ambas estrategias.
 
-| Entorno · semillas 101–200 | [Regla rápida](reserva.csv) | [Regla prudente](prudente.csv) |
-| --- | --- | --- |
-| Anillo | 194 retornos, 6 paisajes repetidos | 200 retornos |
-| Paisaje repetido | 200 paisajes repetidos | 200 paisajes repetidos |
-| Camino aleatorio | 194 sin conclusión, 6 paisajes repetidos | 200 sin conclusión |
+| Pruebas disponibles | A · Información | B · Azar |
+| ---: | ---: | ---: |
+| 0 | 50,00 % | 50,00 % |
+| 10 | 82,11 % | 79,89 % |
+| 20 | 92,89 % | 85,40 % |
+| 30 | 98,76 % | 88,29 % |
 
-Sin marcas, A y B producen el mismo historial de símbolos y quedan indistinguibles. Hay una limitación adicional. Cuando un patrón corto aparece por casualidad, la ausencia de marca no descarta que exista un anillo más largo. El umbral prudente reduce ese problema en la muestra, sin garantizar que siempre funcione.
+Con 30 pruebas A identificó de forma única las tres reglas en 66 mundos. B no lo consiguió en ninguno. Es posible acertar los casos reservados aun conservando varias explicaciones. Esta ventaja se midió en un entorno determinista cuyas reglas están incluidas en la gramática. No permite extrapolar a fenómenos reales con ruido o causas desconocidas.
 
-Recuperar una marca aporta evidencia de retorno si se respetan las reglas de persistencia y localidad. Si el entorno copiara las marcas junto al paisaje, la prueba perdería su capacidad de distinguir ambos casos. Nada aquí demuestra que se pueda detectar una simulación desde dentro ni que exista consciencia.
+## Reproducción técnica
 
-## Reproducción
-
-Con Node.js 24.24.0, sin instalar paquetes:
+Con Node.js 24.24.0, desde la carpeta extraída y sin instalar dependencias:
 
 ```sh
 node --test test.js *.test.js
-node recorrer.js > lote-inicial.csv
-node recorrer.js --reserva > lote-rapido.csv
-node recorrer.js --reserva --prudente > lote-prudente.csv
+node preguntas.js > replica.csv
 ```
 
-En los CSV de lotes, axis 0 y 1 corresponden a rutas 1 y 2. active indica si se permiten marcas. size es la longitud del bloque del entorno cuando existe. period es el período estimado. hits cuenta las predicciones acertadas de la última hipótesis y rejections las hipótesis descartadas. Los resultados return, copy, ambiguous y unknown representan retorno probable, paisaje repetido, origen incierto y ausencia de conclusión.
+En los resultados, used indica las pruebas consumidas, identified los fenómenos con una única regla compatible y brier el error cuadrático medio de las probabilidades, donde menos es mejor. En el CSV del visor, mask codifica los factores en el orden indicado con valores 1, 2, 4, 8, 16 y 32. Se suman los presentes. yes y no cuentan reglas antes de observar. Las tres columnas de fenómenos indican las reglas restantes después de la respuesta.
 
-[Motor](horizon.js) · [Visor](viewer.js) · [Pruebas](horizon.test.js) · [Ensayos](recorrer.js)
+[Motor](inquiry.js) · [Visor](questions.js) · [Ilustración](garden.js) · [Ensayos](preguntas.js) · [Pruebas](inquiry.test.js)
 
-## Experimentos anteriores
+## Archivo
 
 - [I · El precio de una señal](ORIGEN.md) en **origen.html**.
 - [II · El nacimiento del otro](OTRO.md) en **otro.html**.
 - [III · El dilema de la confianza](CONFIANZA.md) en **confianza.html**.
 - [IV · El precio de mentir](MENTIRAS.md) en **mentiras.html**.
+- [V · ¿He vuelto?](RETORNO.md) en **retorno.html**.

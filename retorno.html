@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Dream V · ¿He vuelto?</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="horizon.css">
+<header><strong>✳ &nbsp; NOVA DREAM V</strong><nav><a href="index.html">Volver a VI</a><a href="origen.html">I · Señales</a><a href="otro.html">II · Cesiones</a><a href="confianza.html">III · Confianza</a><a href="mentiras.html">IV · Engaño</a></nav></header>
+<main>
+<section>
+<h1>¿He vuelto?</h1>
+<p>Una criatura avanza sin mapa. Solo ve el símbolo que pisa y las marcas que deja. Si reconoce el paisaje, ¿cómo sabrá si ha regresado?</p>
+<form id="settings">
+<label>Semilla <input type="number" id="seed" value="17" required min="0" max="4294967295"></label>
+<label>Ruta <select id="axis"><option value="0">1</option><option value="1">2</option></select></label>
+<label>Predicciones mínimas <select id="minimum"><option value="8">8 · Prudente</option><option value="1">1 · Rápida</option></select></label>
+<button>Reiniciar</button>
+</form>
+<div class="line controls"><button id="play">Iniciar</button><button id="step">Un paso</button><button id="event">Siguiente hallazgo</button><button id="finish">Ver desenlace</button></div>
+<div class="line"><strong id="clock"></strong><small>Memoria reciente · de izquierda a derecha</small></div>
+<canvas id="path" width="1080" height="370" aria-label="Últimas lecturas del recorrido y marcas de la criatura"></canvas>
+<label for="time">Revisar el recorrido</label>
+<input id="time" type="range" min="1" value="1" max="256">
+<div class="line"><h2>Cuaderno de campo</h2><button id="reveal">Mostrar la estructura</button></div>
+<p id="truth" hidden></p>
+<div id="notes"></div>
+</section>
+<aside>
+<h2>Tres caminos</h2>
+<p>Elige una vista. Las demás avanzan a la vez hasta alcanzar su propia conclusión.</p>
+<div id="worlds">
+<button id="ring">A · <span></span></button>
+<button id="copy">B · <span></span></button>
+<button id="open">C · <span></span></button>
+</div>
+<h2 id="current"></h2>
+<p id="summary" role="status"></p>
+<dl id="metrics"></dl>
+<h2>Sin dejar marcas</h2>
+<p id="passive"></p>
+<button id="save">Exportar observaciones CSV ↓</button>
+</aside>
+</main>
+<details><summary>Cómo leer el experimento</summary>
+<p>La luz blanca identifica la lectura actual. Los rombos dorados señalan dónde se escribió una marca. La criatura compara secuencias de símbolos y, al detectar dos bloques iguales desde el inicio, deja una marca. Antes de cada paso predice qué símbolo encontrará. Si se equivoca, descarta esa hipótesis.</p>
+<p>La condición prudente exige al menos ocho predicciones y terminar un bloque completo. La rápida acepta un bloque aunque tenga un solo símbolo. Tras 256 lecturas sin confirmar un patrón, el ensayo termina sin conclusión. Cambia las opciones y pulsa Reiniciar para repetirlo.</p>
+<p>El control sin marcas observa los mismos símbolos. Una marca recuperada apoya la hipótesis de retorno bajo las reglas de este laboratorio. No demuestra que la criatura sepa que habita una simulación.</p></details>
+<script src="horizon.js"></script><script src="viewer.js"></script>
+</html>
