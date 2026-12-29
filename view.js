@@ -16,11 +16,40 @@ function drawHabitat(c,s,selected,visible){
       c.arc(x,y,u*1.35,0,Math.PI*2)
       c.fill()
     }
+    if(visible && s.violet && s.violet[i]>.018){
+      c.fillStyle='rgba(185,65,255,'+Math.min(.6,s.violet[i]*.32)+')'
+      c.beginPath()
+      c.arc(x,y,u*1.35,0,Math.PI*2)
+      c.fill()
+    }
     if(s.food[i]){
       c.fillStyle='#ffae3720'
       c.fillRect(x-3,y-3,6,6)
       c.fillStyle='#ffcd75'
       c.fillRect(x-1,y-1,2.4,2.4)
+    }
+  }
+  if(s.links?.length){
+    const alive=new Map(s.agents.map(a=>[a.id,a]))
+    c.strokeStyle='#ffcb5b'
+    c.lineWidth=2
+    for(const [from,to] of s.links){
+      const a=alive.get(from),b=alive.get(to)
+      if(!a||!b) continue
+      const dx=b.x-a.x,dy=b.y-a.y
+      if(Math.abs(dx)>World.W/2||Math.abs(dy)>World.H/2) continue
+      c.save()
+      c.translate(a.x*u,a.y*u)
+      c.rotate(Math.atan2(dy,dx))
+      const end=Math.hypot(dx,dy)*u*.65
+      c.beginPath()
+      c.moveTo(0,0)
+      c.lineTo(end,0)
+      c.lineTo(end-5,-4)
+      c.moveTo(end,0)
+      c.lineTo(end-5,4)
+      c.stroke()
+      c.restore()
     }
   }
   for(const a of s.agents){

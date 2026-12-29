@@ -34,3 +34,11 @@ p{color:#c1d2d7;max-width:80ch}
 details{border-top:1px solid #25333d;padding:18px 0}
 summary{cursor:pointer}
 @media(max-width:940px){main{grid-template-columns:1fr}form{margin:0}header span{display:none}#graph{max-width:420px}.tabs label{margin:0}.legend{gap:6px}.legend span{font-size:11px}}
+header a{color:#c3dadf;font:14px system-ui;letter-spacing:0}
+.weather{border-block:1px solid #284149;padding:9px 0;margin:12px 0;color:#ffe1a9}
+.storage{justify-content:start;margin-top:20px}
+#events{white-space:pre-wrap;font:14px/1.85 monospace;color:#cee4ee;margin:10px 0}
+#status{font-size:14px}
+.legend span:nth-child(3){color:#ffd778}
+section{min-width:0}
+@media(max-width:480px){.tabs button,.storage button{font-size:13px}.tabs label{width:100%}}
